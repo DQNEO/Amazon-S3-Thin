@@ -130,7 +130,9 @@ sub key_and_query {
 
 sub urlencode {
     my ($self, $unencoded, $allow_slash) = @_;
-    my $allowed = 'A-Za-z0-9_\-\.';
+    # RFC 3986 unreserved characters. S3 does not encode "~" when it calculates
+    # the signature, so encoding it as %7E causes SignatureDoesNotMatch.
+    my $allowed = 'A-Za-z0-9_\-\.~';
     $allowed = "$allowed/" if $allow_slash;
     return uri_escape_utf8($unencoded, "^$allowed");
 }

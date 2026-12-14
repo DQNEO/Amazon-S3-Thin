@@ -2,6 +2,8 @@ Revision history for Perl extension Amazon-S3-Thin
 
 {{$NEXT}}
 
+   - [bugfix] Do not percent-encode "~" (RFC 3986 unreserved character). It caused SignatureDoesNotMatch
+
 0.32 2022-08-24T00:32:45Z
 
    - [core] Fetch credentials from ECS task role (#43 @masawada++)
